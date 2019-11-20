@@ -4,6 +4,7 @@ API Module: purchase
 
 MODEL:
 ```
+
 const schema = new mongoose.Schema({
     org: { type: mongoose.Schema.Types.ObjectId, ref: 'organizations' },
     category: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
@@ -12,8 +13,16 @@ const schema = new mongoose.Schema({
     name: String,
     desc: String,
     date: Date,
-    amount: Number,
+    salerName: String,
+    salerTaxNumber: String,
+    taxes: [{ _id: false, name: String, percent: Number, amount: Number }],
+    quantity: Number,
+    price: Number,
+    netAmount: Number,  // quantity * price 
+    taxAmount: Number,
+    totalAmount: Number, // Net amount + tax
 }, { timestamps: true });
+
 
 ```
 
