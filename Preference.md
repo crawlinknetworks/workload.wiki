@@ -1,4 +1,4 @@
-module: preference
+module: core
 
 MODEL:
 
