@@ -5,7 +5,6 @@ API Module: task
 MODEL: 
 
 ```
-
 const schema = new mongoose.Schema({
     org: { type: mongoose.Schema.Types.ObjectId, ref: 'organizations' },
     category: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
@@ -16,16 +15,17 @@ const schema = new mongoose.Schema({
     labels: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
     name: String, // Title
     desc: String,
-    dueDate: Date,
-    expences: [{ type: mongoose.Schema.Types.ObjectId, ref: 'expenses' }],
+    startDate: Date,
+    endDate: Date,
+    expenses: [{ type: mongoose.Schema.Types.ObjectId, ref: 'expenses' }],
     comments: [{
         message: String,
         user: { type: mongoose.Schema.Types.ObjectId, ref: 'users' },
         date: Date,
         file: String,
     }],
+    file: String,
 }, { timestamps: true });
-
 ```
 
 API:
