@@ -4,7 +4,7 @@ API Module: staff
 
 MODEL:
 
-```
+```ts
 
 const schema = new mongoose.Schema({
     org: { type: mongoose.Schema.Types.ObjectId, ref: 'organizations' },
@@ -29,6 +29,7 @@ const schema = new mongoose.Schema({
     doj: Date,
     doe: Date,
     photo: String,
+    resume: String,
     note: String,
     comments: [{
         message: String,
@@ -64,6 +65,7 @@ const schema = new mongoose.Schema({
         note: String,
     }],
 }, { timestamps: true });
+
 
 ```
 
