@@ -31,10 +31,13 @@ const schema = new mongoose.Schema({
 API:
 
 ```
-router.get("/api/tasks", AuthCtrl.checkUserIdToken, TaskCtrl.getAllTasks);
-router.get("/api/tasks/:taskId", AuthCtrl.checkUserIdToken, TaskCtrl.getTask);
-router.post("/api/tasks", AuthCtrl.checkUserIdToken, TaskCtrl.createTask);
-router.put("/api/tasks/:taskId", AuthCtrl.checkUserIdToken, TaskCtrl.updateTask);
-router.delete("/api/tasks/:taskId", AuthCtrl.checkUserIdToken, TaskCtrl.deleteTask);
+router.get("/api/tasks", AuthCtrl.checkUserIdToken, upload.none(), TaskCtrl.getAllTasks);
+router.get("/api/tasks/:taskId", AuthCtrl.checkUserIdToken, upload.none(), TaskCtrl.getTask);
+router.post("/api/tasks", AuthCtrl.checkUserIdToken, taskUpload.single('file'), UploadFileCtrl.createUploadFile, TaskCtrl.createTask);
+router.put("/api/tasks/:taskId", AuthCtrl.checkUserIdToken, taskUpload.single('file'), UploadFileCtrl.createUploadFile, TaskCtrl.updateTask);
+router.delete("/api/tasks/:taskId", AuthCtrl.checkUserIdToken, upload.none(), TaskCtrl.deleteTask);
+router.post("/api/tasks/:taskId/comments", AuthCtrl.checkUserIdToken, taskUpload.single('file'), UploadFileCtrl.createUploadFile, TaskCtrl.createComment);
+router.put("/api/tasks/:taskId/comments/:commentId", AuthCtrl.checkUserIdToken, taskUpload.single('file'), UploadFileCtrl.createUploadFile, TaskCtrl.updateComment);
+router.delete("/api/tasks/:taskId/comments/:commentId", AuthCtrl.checkUserIdToken, upload.none(), TaskCtrl.deleteComment);
 
 ```
