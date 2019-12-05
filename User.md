@@ -3,17 +3,15 @@ module: core
 MODEL
 ```ts
 
-
 const schema = new mongoose.Schema({
     org: { type: mongoose.Schema.Types.ObjectId, ref: 'organizations' },
-    clients: [{ type: mongoose.Schema.Types.ObjectId, ref: 'clients' }], // user is linked to clints of the org
-    projects: [{ type: mongoose.Schema.Types.ObjectId, ref: 'projects' }], // user linked to project of the org
-    staff: { type: mongoose.Schema.Types.ObjectId, ref: 'employees' }, // user is linked to staff of the org
+    client: [{ type: mongoose.Schema.Types.ObjectId, ref: 'clients' }], // user is linked to clints of the org
+    project: [{ type: mongoose.Schema.Types.ObjectId, ref: 'projects' }], // user linked to project of the org
     category: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
     desig: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
     dept: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
     manager: { type: mongoose.Schema.Types.ObjectId, ref: 'staffs' },
-    type: String, // staff, client, ...
+    isStaff: { type: Boolean, default: false },
     name: String,
     email: String,
     phone: String,
@@ -71,7 +69,6 @@ const schema = new mongoose.Schema({
         note: String,
     }],
 }, { timestamps: true });
-
 
 ```
 API
