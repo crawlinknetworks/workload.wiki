@@ -13,19 +13,22 @@ const schema = new mongoose.Schema({
     reportedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'users' },
     assignedTo: { type: mongoose.Schema.Types.ObjectId, ref: 'users' },
     labels: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
+    state: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' }, // State like backlog, Progress, Done, review ... User defined task states
+    isClosed: { type: Boolean, default: false },
     name: String, // Title
     desc: String,
     startDate: Date,
     endDate: Date,
     expenses: [{ type: mongoose.Schema.Types.ObjectId, ref: 'expenses' }],
     comments: [{
-        message: String,
         user: { type: mongoose.Schema.Types.ObjectId, ref: 'users' },
+        message: String,
         date: Date,
         file: String,
     }],
     file: String,
 }, { timestamps: true });
+
 ```
 
 API:
