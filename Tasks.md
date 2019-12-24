@@ -5,16 +5,24 @@ API Module: task
 MODEL: 
 
 ```
+
 const schema = new mongoose.Schema({
+    sid: Number,
+    order: { type: Number, default: 0 },
     org: { type: mongoose.Schema.Types.ObjectId, ref: 'organizations' },
     category: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
     client: { type: mongoose.Schema.Types.ObjectId, ref: 'clients' },
     project: { type: mongoose.Schema.Types.ObjectId, ref: 'projects' },
     reportedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'users' },
     assignedTo: { type: mongoose.Schema.Types.ObjectId, ref: 'users' },
+    createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'users' },
+    updatedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'users' },
     labels: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
-    state: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' }, // State like backlog, Progress, Done, review ... User defined task states
+    state: { type: mongoose.Schema.Types.ObjectId, ref: 'categories', default: null }, // State like backlog, Progress, Done, review ... User defined task states
     isClosed: { type: Boolean, default: false },
+    closedAt: Date, // closed Date
+    isReopened: { type: Boolean, default: false },
+    reopenedAt: Date, // reopen date
     name: String, // Title
     desc: String,
     startDate: Date,
