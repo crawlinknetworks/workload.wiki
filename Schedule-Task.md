@@ -19,7 +19,8 @@ const schema = new mongoose.Schema({
     name: { type: String, trim: true, },// Title
     desc: { type: String, trim: true, },
     duration: { type: Number, default: 0 }, // days 1day, 2 days, it will a added into start date and end date
-    sleepUntil: { type: Date, }, // new Date('2016-01-01'), // start on 2016-01-01  // https://www.npmjs.com/package/mongodb-cron
+    sleepUntil: { type: Date, }, // new Date('2016-01-01'), // start on 2016-01-01  //
+    repeatUntil: { type: Date, }, https://www.npmjs.com/package/mongodb-cron
     interval: { type: String, trim: true, }, // '* * * * * *' interval see below, CRON Expression   // https://www.npmjs.com/package/mongodb-cron
     autoRemove: { type: Boolean, default: true, }, // Remove scheduled on expiry sleepUntil
 }, { timestamps: true });
