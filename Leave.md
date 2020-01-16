@@ -21,3 +21,17 @@ const schema = new mongoose.Schema({
 }, { timestamps: true });
 
 ```
+
+
+API
+
+```ts
+router.get("/api/leaves", AuthCtrl.checkUserIdToken, upload.none(), utils.refactorUpload, LeaveCtrl.getAllLeaves);
+router.get("/api/leaves/:leaveId", AuthCtrl.checkUserIdToken, upload.none(), utils.refactorUpload, LeaveCtrl.getLeave);
+router.post("/api/leaves", AuthCtrl.checkUserIdToken, upload.none(), utils.refactorUpload, LeaveCtrl.createLeave);
+router.put("/api/leaves/bulk", AuthCtrl.checkUserIdToken, upload.none(), utils.refactorUpload, LeaveCtrl.updateLeaveBulk);
+router.delete("/api/leaves/bulk", AuthCtrl.checkUserIdToken, upload.none(), utils.refactorUpload, LeaveCtrl.deleteLeaveBulk);
+router.put("/api/leaves/:leaveId", AuthCtrl.checkUserIdToken, upload.none(), utils.refactorUpload, LeaveCtrl.updateLeave);
+router.delete("/api/leaves/:leaveId", AuthCtrl.checkUserIdToken, upload.none(), utils.refactorUpload, LeaveCtrl.deleteLeave);
+
+```
